@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Record</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <h2>Edit Fitness Record</h2>
+
+    <form action="/update/{{ record[0] }}" method="POST">
+
+        <label>Height</label>
+        <input type="number" name="height" value="{{ record[2] }}" required>
+
+        <label>Weight</label>
+        <input type="number" name="weight" value="{{ record[3] }}" required>
+
+        <label>Activity</label>
+        <input type="text" name="activity" value="{{ record[4] }}" required>
+
+        <button type="submit">Update Record</button>
+
+    </form>
+
+    <br>
+
+    <a href="/history">
+        <button type="button">Back</button>
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fitness Goals</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+    <div class="top-nav">
+    <a href="/dashboard" class="dashboard-btn">
+        <i class="fa-solid fa-house"></i> Dashboard
+    </a>
+    </div>
+
+<div class="main">
+
+<div class="goal-card">
+
+<h1>
+🎯 Daily Goal Tracker
+</h1>
+
+<form method="POST">
+
+<label>Daily Goal (Steps/Workout)</label>
+
+<input
+type="number"
+name="goal"
+placeholder="Example: 10000"
+required>
+
+<label>Completed</label>
+
+<input
+type="number"
+name="completed"
+placeholder="Example: 7500"
+required>
+
+<button type="submit">
+
+<i class="fa-solid fa-bullseye"></i>
+
+Check Progress
+
+</button>
+
+</form>
+
+{% if percentage is defined %}
+
+<div class="goal-result">
+
+<h2>Goal Progress</h2>
+
+<div class="progress">
+
+<div class="progress-bar"
+style="width:{{ percentage }}%;">
+
+{{ percentage }}%
+
+</div>
+
+</div>
+
+{% if percentage >= 100 %}
+
+<h3 class="success">
+
+🏆 Congratulations!
+
+You completed today's goal.
+
+</h3>
+
+{% elif percentage >= 75 %}
+
+<h3 class="good">
+
+💪 Almost there!
+
+Keep going.
+
+</h3>
+
+{% else %}
+
+<h3 class="warning">
+
+🚶 Keep working!
+
+You can do it.
+
+</h3>
+
+{% endif %}
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</body>
+
+</html>

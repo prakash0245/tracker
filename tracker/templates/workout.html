@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Workout Planner</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='workout.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<h1>
+<i class="fa-solid fa-dumbbell"></i>
+Workout Planner
+</h1>
+
+<a href="/dashboard">← Dashboard</a>
+
+</div>
+
+<form method="POST">
+
+<select name="day">
+
+<option>Monday</option>
+<option>Tuesday</option>
+<option>Wednesday</option>
+<option>Thursday</option>
+<option>Friday</option>
+<option>Saturday</option>
+<option>Sunday</option>
+
+</select>
+
+<input
+type="text"
+name="exercise"
+placeholder="Exercise Name"
+required>
+
+<input
+type="number"
+name="sets"
+placeholder="Sets"
+required>
+
+<input
+type="number"
+name="reps"
+placeholder="Reps"
+required>
+
+<input
+type="number"
+name="duration"
+placeholder="Duration (min)"
+required>
+
+<button type="submit">
+
+<i class="fa-solid fa-plus"></i>
+
+Save Workout
+
+</button>
+
+</form>
+
+<table>
+
+<tr>
+
+<th>Day</th>
+<th>Exercise</th>
+<th>Sets</th>
+<th>Reps</th>
+<th>Duration</th>
+
+</tr>
+
+{% for row in workouts %}
+
+<tr>
+
+<td>{{ row[2] }}</td>
+
+<td>{{ row[3] }}</td>
+
+<td>{{ row[4] }}</td>
+
+<td>{{ row[5] }}</td>
+
+<td>{{ row[6] }} min</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

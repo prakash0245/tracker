@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Settings</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',filename='style.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+<div class="top-nav">
+    <a href="/dashboard" class="dashboard-btn">
+        <i class="fa-solid fa-house"></i> Dashboard
+    </a>
+</div>
+<div class="settings-box">
+
+<h1><i class="fa-solid fa-gear"></i> Settings</h1>
+
+<img src="/static/uploads/{{ user[2] }}"
+class="profile-img">
+
+<h2>{{ user[0] }}</h2>
+
+<p>{{ user[1] }}</p>
+
+<hr>
+
+<a href="/upload-photo" class="setting-btn">
+<i class="fa-solid fa-camera"></i>
+Change Profile Photo
+</a>
+
+<a href="/change-password" class="setting-btn">
+<i class="fa-solid fa-lock"></i>
+Change Password
+</a>
+
+<a href="/logout" class="setting-btn logout">
+Logout
+</a>
+
+</div>
+
+</body>
+</html>

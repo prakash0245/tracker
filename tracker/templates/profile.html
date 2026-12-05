@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="top-nav">
+    <a href="/dashboard" class="dashboard-btn">
+        <i class="fa-solid fa-house"></i> Dashboard
+    </a>
+</div>
+
+<div class="profile-card">
+
+    <img src="{{ photo }}" class="profile-photo">
+
+    <h2>{{ username }}</h2>
+    <p>Fitness Member</p>
+
+    <div class="profile-info">
+
+        <div>
+            <strong>Email</strong>
+            <p>{{ email }}</p>
+        </div>
+
+        <div>
+            <strong>Height</strong>
+            <p>{{ height }} cm</p>
+        </div>
+
+        <div>
+            <strong>Weight</strong>
+            <p>{{ weight }} kg</p>
+        </div>
+
+        <div>
+            <strong>Latest BMI</strong>
+            <p>{{ bmi }}</p>
+        </div>
+
+        <div>
+            <strong>Activity</strong>
+            <p>{{ activity }}</p>
+        </div>
+
+    </div>
+
+    <a href="/upload-photo" class="edit-btn">
+        <i class="fa-solid fa-camera"></i>
+        Change Photo
+    </a>
+
+</div>
+
+</body>
+</html>

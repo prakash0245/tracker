@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Water Tracker</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+    <div class="top-nav">
+    <a href="/dashboard" class="dashboard-btn">
+        <i class="fa-solid fa-house"></i> Dashboard
+    </a>
+    </div>
+
+<div class="main">
+
+<div class="water-card">
+
+<h1>
+💧 Water Tracker
+</h1>
+
+<form method="POST">
+
+<label>How many glasses of water did you drink today?</label>
+
+<input
+type="number"
+name="glasses"
+placeholder="Enter number of glasses"
+required>
+
+<button type="submit">
+
+<i class="fa-solid fa-glass-water"></i>
+
+Save Water Intake
+
+</button>
+
+</form>
+
+{% if glasses %}
+
+<div class="water-result">
+
+<h2>Today's Water Intake</h2>
+
+<h1>{{ glasses }} 🥛</h1>
+
+<p>Great! Stay hydrated.</p>
+
+{% if glasses >= 8 %}
+
+<div class="success">
+
+✅ Daily water goal achieved!
+
+</div>
+
+{% else %}
+
+<div class="warning">
+
+⚠ Drink {{ 8-glasses }} more glass(es).
+
+</div>
+
+{% endif %}
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</body>
+
+</html>

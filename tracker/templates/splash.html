@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fitness Tracker</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+
+background:linear-gradient(135deg,#081b42,#0f4c81,#2563eb);
+background-size:300% 300%;
+
+animation:bg 8s ease infinite;
+
+}
+
+@keyframes bg{
+
+0%{background-position:0% 50%;}
+
+50%{background-position:100% 50%;}
+
+100%{background-position:0% 50%;}
+
+}
+
+/* Floating Circles */
+
+.circle{
+
+position:absolute;
+
+border-radius:50%;
+
+background:rgba(255,255,255,.08);
+
+animation:float 8s linear infinite;
+
+}
+
+.circle:nth-child(1){
+
+width:280px;
+height:280px;
+left:-80px;
+top:-80px;
+
+}
+
+.circle:nth-child(2){
+
+width:180px;
+height:180px;
+right:60px;
+top:100px;
+
+}
+
+.circle:nth-child(3){
+
+width:350px;
+height:350px;
+bottom:-150px;
+right:-100px;
+
+}
+
+@keyframes float{
+
+50%{
+
+transform:translateY(-30px);
+
+}
+
+}
+
+.card{
+
+position:relative;
+
+z-index:10;
+
+width:430px;
+
+padding:45px;
+
+border-radius:30px;
+
+text-align:center;
+
+background:rgba(255,255,255,.10);
+
+backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.2);
+
+box-shadow:0 20px 60px rgba(0,0,0,.3);
+
+}
+
+/* Logo */
+
+.logo{
+
+width:150px;
+height:150px;
+
+margin:auto;
+
+border-radius:50%;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+border:5px solid #6dd5fa;
+
+box-shadow:
+0 0 20px #6dd5fa,
+0 0 60px #2563eb;
+
+animation:pulse 2s infinite;
+
+}
+
+.logo i{
+
+font-size:65px;
+
+color:white;
+
+}
+
+@keyframes pulse{
+
+50%{
+
+transform:scale(1.08);
+
+}
+
+}
+
+h1{
+
+margin-top:30px;
+
+font-size:45px;
+
+color:white;
+
+font-weight:800;
+
+letter-spacing:2px;
+
+text-shadow:0 0 15px #6dd5fa;
+
+}
+
+.tag{
+
+margin-top:12px;
+
+font-size:18px;
+
+color:#dbeafe;
+
+}
+
+/* Loading Bar */
+
+.loading{
+
+width:100%;
+height:10px;
+
+background:rgba(255,255,255,.2);
+
+border-radius:30px;
+
+overflow:hidden;
+
+margin:40px 0 15px;
+
+}
+
+.loading span{
+
+display:block;
+
+height:100%;
+
+background:linear-gradient(90deg,#38bdf8,#60a5fa,#2563eb);
+
+animation:load 4s linear forwards;
+
+}
+
+@keyframes load{
+
+from{
+
+width:0;
+
+}
+
+to{
+
+width:100%;
+
+}
+
+}
+
+.loading-text{
+
+color:white;
+
+font-size:18px;
+
+animation:blink 1.5s infinite;
+
+}
+
+@keyframes blink{
+
+50%{
+
+opacity:.4;
+
+}
+
+}
+
+.footer{
+
+margin-top:30px;
+
+font-size:14px;
+
+color:#cbd5e1;
+
+}
+
+.footer b{
+
+color:white;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="circle"></div>
+
+<div class="circle"></div>
+
+<div class="circle"></div>
+
+<div class="card">
+
+<div class="logo">
+
+<i class="fa-solid fa-dumbbell"></i>
+
+</div>
+
+<h1>Fitness Tracker</h1>
+
+<p class="tag">
+
+Track • Train • Transform
+
+</p>
+
+<div class="loading">
+
+<span></span>
+
+</div>
+
+<div class="loading-text">
+
+Loading...
+
+</div>
+
+<div class="footer">
+
+Developed by <b>ZENOX</b>
+
+</div>
+
+</div>
+
+<script>
+
+setTimeout(function(){
+
+window.location.href="/login-page";
+
+},4000);
+
+</script>
+
+</body>
+
+</html>

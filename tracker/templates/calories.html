@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Calories Calculator</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+    <div class="top-nav">
+    <a href="/dashboard" class="dashboard-btn">
+        <i class="fa-solid fa-house"></i> Dashboard
+    </a>
+</div>
+
+<div class="main">
+
+<div class="calculator-card">
+
+<h1>
+<i class="fa-solid fa-fire"></i>
+Calories Calculator
+</h1>
+
+<form method="POST">
+
+<input
+type="number"
+name="weight"
+placeholder="Weight (kg)"
+required>
+
+<select name="activity">
+
+<option>Walking</option>
+
+<option>Running</option>
+
+<option>Cycling</option>
+
+<option>Gym Workout</option>
+
+</select>
+
+<input
+type="number"
+name="minutes"
+placeholder="Exercise Time (Minutes)"
+required>
+
+<button type="submit">
+
+<i class="fa-solid fa-calculator"></i>
+
+Calculate
+
+</button>
+
+</form>
+
+{% if calories %}
+
+<div class="result-box">
+
+<h2>🔥 Calories Burned</h2>
+
+<h1>{{ calories }}</h1>
+
+<p>Calories</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</body>
+
+</html>

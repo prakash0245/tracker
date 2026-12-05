@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BMI Progress</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="main">
+
+<div class="page-header">
+
+<h1>📈 BMI Progress Chart</h1>
+
+<a href="/dashboard" class="back-btn">
+Dashboard
+</a>
+
+</div>
+
+<div class="chart-container">
+
+<div class="chart-card">
+
+<canvas id="bmiChart"></canvas>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const labels={{labels|tojson}};
+const bmi={{bmi|tojson}};
+
+new Chart(document.getElementById("bmiChart"),{
+
+type:"line",
+
+data:{
+
+labels:labels,
+
+datasets:[{
+
+label:"BMI",
+
+data:bmi,
+
+borderColor:"#2563eb",
+
+backgroundColor:"rgba(37,99,235,.2)",
+
+fill:true,
+
+borderWidth:4,
+
+tension:.4,
+
+pointRadius:5,
+
+pointBackgroundColor:"#2563eb"
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+maintainAspectRatio:false,
+
+plugins:{
+
+legend:{
+
+display:true
+
+}
+
+},
+
+scales:{
+
+y:{
+
+title:{
+display:true,
+text:"BMI"
+}
+
+},
+
+x:{
+
+title:{
+display:true,
+text:"Date"
+}
+
+}
+
+}
+
+}
+
+});
+
+</script>
+
+</body>
+
+</html>

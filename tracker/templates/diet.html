@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Diet Planner</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='diet.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="top">
+
+<h1><i class="fa-solid fa-bowl-food"></i> Diet Planner</h1>
+
+<a href="/dashboard" class="back">
+<i class="fa fa-arrow-left"></i> Dashboard
+</a>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h2>{{ total_calories }}</h2>
+<p>Calories</p>
+</div>
+
+<div class="card">
+<h2>{{ total_protein }} g</h2>
+<p>Protein</p>
+</div>
+
+<div class="card">
+<h2>{{ total_carbs }} g</h2>
+<p>Carbs</p>
+</div>
+
+<div class="card">
+<h2>{{ total_fats }} g</h2>
+<p>Fats</p>
+</div>
+
+</div>
+
+<form method="POST">
+
+<input type="text" name="food" placeholder="Food Name" required>
+
+<select name="meal">
+<option>Breakfast</option>
+<option>Lunch</option>
+<option>Dinner</option>
+<option>Snacks</option>
+</select>
+
+<input type="number" name="calories" placeholder="Calories">
+
+<input type="number" step="0.1" name="protein" placeholder="Protein">
+
+<input type="number" step="0.1" name="carbs" placeholder="Carbs">
+
+<input type="number" step="0.1" name="fats" placeholder="Fats">
+
+<button type="submit">
+<i class="fa-solid fa-plus"></i> Save Meal
+</button>
+
+</form>
+
+<table>
+
+<tr>
+<th>Meal</th>
+<th>Food</th>
+<th>Calories</th>
+<th>Protein</th>
+<th>Carbs</th>
+<th>Fats</th>
+</tr>
+
+{% for meal in meals %}
+
+<tr>
+
+<td>{{ meal[2] }}</td>
+<td>{{ meal[3] }}</td>
+<td>{{ meal[4] }}</td>
+<td>{{ meal[5] }}</td>
+<td>{{ meal[6] }}</td>
+<td>{{ meal[7] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

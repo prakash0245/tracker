@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        <i class="fa-solid fa-dumbbell"></i>
+        <span>Fitness</span>
+    </div>
+
+    <a href="/dashboard" class="active">
+        <i class="fa-solid fa-house"></i> Dashboard
+    </a>
+
+    <a href="/history">
+        <i class="fa-solid fa-clock-rotate-left"></i> History
+    </a>
+
+    <a href="/charts">
+        <i class="fa-solid fa-chart-line"></i> Charts
+    </a>
+
+    <a href="/profile">
+        <i class="fa-solid fa-user"></i> Profile
+    </a>
+    
+    <a href="/diet">
+    <i class="fa-solid fa-utensils"></i>
+    Diet Planner
+
+    <a href="/water">
+        <i class="fa-solid fa-glass-water"></i> Water
+    </a>
+   <a href="/workout">
+    <i class="fa-solid fa-dumbbell"></i>
+    Workout
+    </a>
+
+    <a href="/calories">
+        <i class="fa-solid fa-fire"></i> Calories
+    </a>
+
+    <a href="/goals">
+        <i class="fa-solid fa-bullseye"></i> Goals
+    </a>
+
+    <a href="/download">
+        <i class="fa-solid fa-file-pdf"></i> Download Report
+    </a>
+    <li>
+    <a href="/settings">
+        <i class="fa-solid fa-gear"></i>
+        <span>Settings</span>
+    </a>
+    </li>
+
+    <a href="/logout">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+    </a>
+    
+    
+    </a>
+
+</div>
+
+<!-- Main -->
+
+<div class="main">
+    {% if success %}
+<div class="success-popup" id="popup">
+    <i class="fa-solid fa-circle-check"></i>
+    Record Saved Successfully!
+</div>
+{% endif %}
+
+    <!-- Header -->
+<button id="menuBtn" class="menu-btn">
+    <i class="fa-solid fa-bars"></i>
+</button>
+    <div class="header">
+
+    <div>
+
+        <h1>{{ greeting }}, {{ username }} 👋</h1>
+
+        <p>Your personal fitness dashboard is ready.</p>
+
+    </div>
+
+    <div class="date-time">
+
+        <h3 id="liveDate"></h3>
+
+        <h2 id="liveClock"></h2>
+
+    </div>
+
+</div>
+
+        <div class="profile">
+{% if photo %}
+<img src="{{ url_for('static', filename='uploads/' + photo) }}"
+     width="70"
+     height="70"
+     style="border-radius:50%; object-fit:cover;">
+{% else %}
+<img src="https://i.pravatar.cc/150?img=12"
+     width="70"
+     height="70"
+     style="border-radius:50%;">
+{% endif %}
+            <div>
+                <h3>{{ username }}</h3>
+                <small>Fitness Member</small>
+            </div>
+              <button id="themeBtn" class="theme-btn">
+                <i class="fa-solid fa-moon"></i>
+              </button>
+
+        </div>
+        <a href="/upload-photo" class="upload-btn">
+        📷 Upload Profile Photo
+        </a>
+        
+    <!-- Statistics Cards -->
+
+    <div class="cards">
+
+        <div class="card">
+            <i class="fa-solid fa-database"></i>
+            <h2>{{ total_records }}</h2>
+            <p>Total Records</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <h2>{{ latest_bmi }}</h2>
+            <p>Latest BMI</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-person-running"></i>
+            <h2>{{ latest_activity }}</h2>
+            <p>Today's Activity</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-weight-scale"></i>
+            <h2>{{ latest_weight }} kg</h2>
+            <p>Current Weight</p>
+        </div>
+
+    </div>
+    <div class="diet-card">
+    <h2>🥗 AI Diet Recommendation</h2>
+
+    {% if latest_bmi < 18.5 %}
+        <p>🍌 Increase calories. Eat bananas, milk, eggs, rice, chicken and peanut butter.</p>
+
+    {% elif latest_bmi < 25 %}
+        <p>🥦 Great! Maintain your diet with vegetables, fruits, lean protein and plenty of water.</p>
+
+    {% elif latest_bmi < 30 %}
+        <p>🥗 Reduce sugar and oily food. Eat oats, salad, fruits and grilled chicken.</p>
+
+    {% else %}
+        <p>🚫 Avoid junk food. Increase walking, vegetables and drink more water.</p>
+    {% endif %}
+    </div>
+
+   <!-- Dashboard Grid -->
+
+<div class="dashboard-grid">
+
+    <!-- Progress Card -->
+    <div class="chart-box">
+
+        <h2>
+            <i class="fa-solid fa-chart-pie"></i>
+            Daily Progress
+        </h2>
+
+        <div class="progress-circle">
+            <span>75%</span>
+        </div>
+
+        <p>
+            You have completed <b>75%</b> of your daily fitness goal.
+            Keep going!
+        </p>
+
+    </div>
+
+    <!-- Tips Card -->
+    <div class="tips-box">
+
+        <h2>
+            <i class="fa-solid fa-lightbulb"></i>
+            Health Tips
+        </h2>
+
+        <p>💧 Drink 8–10 glasses of water daily.</p>
+        <p>🥗 Eat a balanced diet with protein.</p>
+        <p>🏃 Exercise for at least 30 minutes.</p>
+        <p>😴 Sleep 7–8 hours every night.</p>
+        <p>🚶 Walk 8,000–10,000 steps daily.</p>
+
+    </div>
+
+</div>
+
+    <!-- Add Today's Record -->
+
+    <div class="form-card">
+
+        <h2>
+            <i class="fa-solid fa-plus"></i>
+            Add Today's Record
+        </h2>
+
+        <form action="/save" method="POST">
+
+            <div class="input-group">
+
+                <input
+                    type="number"
+                    name="height"
+                    placeholder="Height (cm)"
+                    required>
+
+                <input
+                    type="number"
+                    name="weight"
+                    placeholder="Weight (kg)"
+                    required>
+
+                <input
+                    type="text"
+                    name="activity"
+                    placeholder="Today's Activity"
+                    required>
+
+            </div>
+
+            <button type="submit">
+
+                <i class="fa-solid fa-floppy-disk"></i>
+
+                Save Record
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+<script>
+
+function updateClock(){
+
+    const now = new Date();
+
+    document.getElementById("liveClock").innerHTML =
+        now.toLocaleTimeString();
+
+    document.getElementById("liveDate").innerHTML =
+        now.toDateString();
+
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+</script>
+<script>
+
+const popup = document.getElementById("popup");
+
+if(popup){
+
+    setTimeout(function(){
+
+        popup.style.display="none";
+
+    },3000);
+
+}
+
+</script>
+<script>
+
+const themeBtn = document.getElementById("themeBtn");
+
+themeBtn.onclick = function(){
+
+    document.body.classList.toggle("dark-mode");
+
+    if(document.body.classList.contains("dark-mode")){
+
+        localStorage.setItem("theme","dark");
+
+    }else{
+
+        localStorage.setItem("theme","light");
+
+    }
+
+}
+
+if(localStorage.getItem("theme")=="dark"){
+
+    document.body.classList.add("dark-mode");
+
+}
+const menuBtn = document.getElementById("menuBtn");
+const sidebar = document.querySelector(".sidebar");
+
+if(menuBtn){
+
+    menuBtn.onclick = function(){
+
+        sidebar.classList.toggle("active");
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
